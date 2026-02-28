@@ -1,0 +1,33 @@
+<div style="padding: 20px; font-family: Arial;">
+  <h2>Órdenes de Compra</h2>
+  <div style="background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+
+    <select [(ngModel)]="nueva.proveedorId" style="margin-right: 5px; padding: 5px;">
+      <option value="">-- Proveedor --</option>
+      <option *ngFor="let prov of listaProveedores" [value]="prov.proveedorId">{{ prov.nombre }}</option>
+    </select>
+
+    <select [(ngModel)]="nueva.productoId" style="margin-right: 5px; padding: 5px;">
+      <option value="">-- Producto --</option>
+      <option *ngFor="let prod of listaProductos" [value]="prod.productoId">{{ prod.nombre }}</option>
+    </select>
+
+    <input type="number" [(ngModel)]="nueva.cantidad" placeholder="Cantidad" style="margin-right: 5px; padding: 5px;">
+    <input type="datetime-local" [(ngModel)]="nueva.fechaOrden" style="margin-right: 5px; padding: 5px;">
+
+    <button (click)="guardar()" style="padding: 6px 15px; background: #dc3545; color: white; border: none;">Generar Orden</button>
+  </div>
+
+  <table border="1" width="100%" style="border-collapse: collapse; text-align: left;">
+    <tr style="background: #eee;">
+      <th>ID Orden</th><th>Proveedor</th><th>Producto</th><th>Cantidad</th><th>Fecha</th>
+    </tr>
+    <tr *ngFor="let o of listaOrdenes">
+      <td>{{ o.ordenId }}</td>
+      <td>{{ o.proveedor }}</td>
+      <td>{{ o.producto }}</td>
+      <td>{{ o.cantidad }}</td>
+      <td>{{ o.fechaOrden | date:'short' }}</td>
+    </tr>
+  </table>
+</div>

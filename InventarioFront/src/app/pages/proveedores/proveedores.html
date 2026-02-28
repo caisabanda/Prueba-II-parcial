@@ -1,0 +1,19 @@
+<div style="padding: 20px; font-family: Arial;">
+  <h2>Gestión de Proveedores</h2>
+  <div style="background: #f4f4f4; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+    <input type="text" [(ngModel)]="nuevo.nombre" placeholder="Nombre" style="margin-right: 5px; padding: 5px;">
+    <input type="text" [(ngModel)]="nuevo.direccion" placeholder="Dirección" style="margin-right: 5px; padding: 5px;">
+    <input type="text" [(ngModel)]="nuevo.telefono" placeholder="Teléfono" style="margin-right: 5px; padding: 5px;">
+    <input type="email" [(ngModel)]="nuevo.email" placeholder="Email" style="margin-right: 5px; padding: 5px;">
+    <button (click)="guardar()" style="padding: 6px 15px; background: #28a745; color: white; border: none;">Guardar</button>
+  </div>
+
+  <table border="1" width="100%" style="border-collapse: collapse; text-align: left;">
+    <tr style="background: #eee;">
+      <th>ID</th><th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Email</th>
+    </tr>
+    <tr *ngFor="let p of lista">
+      <td>{{ p.proveedorId }}</td><td>{{ p.nombre }}</td><td>{{ p.direccion }}</td><td>{{ p.telefono }}</td><td>{{ p.email }}</td>
+    </tr>
+  </table>
+</div>
